@@ -1,0 +1,165 @@
+.papel-arroz {
+  padding: 0px 48px 48px;
+  max-width: 1480px;
+  margin: auto;
+
+  @media (max-width: 800px) {
+    padding: 0px 16px 32px;
+  }
+
+  h1 {
+    margin-bottom: 0px;
+  }
+
+  .disclaimer {
+    font-size: 14px;
+    color: #818181;
+    font-style: italic;
+    margin-bottom: 32px;
+    margin-top: 0px;
+  }
+
+  input[type="number"] {
+    border: 0px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    width: 100px;
+    font-family: "Quicksand", sans-serif;
+  }
+
+  button,
+  .file-input {
+    padding: 8px 16px;
+    border: 0px;
+    border-radius: 8px;
+    background-color: $base-purple;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: "Quicksand", sans-serif;
+    font-size: 14px;
+
+    &:hover {
+      background-color: darken($base-purple, 10%);
+    }
+
+    &:disabled {
+      background-color: #818181;
+      cursor: not-allowed;
+    }
+
+    &.secondary {
+      background-color: transparent;
+      border: 1px solid $base-purple;
+      color: $light-purple;
+
+      &:hover {
+        background-color: rgba($base-purple, 0.2);
+      }
+    }
+  }
+
+  .file-input input {
+    display: none;
+  }
+
+  .settings {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 32px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      label {
+        font-size: 14px;
+        color: $light-purple;
+      }
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+
+      input {
+        accent-color: $base-purple;
+      }
+    }
+  }
+
+  .workspace {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 64px;
+  }
+
+  .editor,
+  .preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    h3 {
+      margin: 0px;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto !important;
+    }
+  }
+
+  .editor canvas {
+    border-radius: 16px;
+    background-color: #1a1a1a;
+    touch-action: none;
+
+    &.draggable {
+      cursor: grab;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+  }
+
+  .preview canvas {
+    box-shadow: 0px 5px 20px rgba(255, 255, 255, 0.089);
+  }
+
+  .hint {
+    font-size: 14px;
+    color: #818181;
+    margin: 0px;
+  }
+
+  .zoom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    button {
+      width: 36px;
+      padding: 4px 0px;
+      font-size: 18px;
+    }
+
+    input[type="range"] {
+      width: 180px;
+      accent-color: $base-purple;
+    }
+
+    span {
+      width: 48px;
+      font-size: 14px;
+    }
+  }
+}
