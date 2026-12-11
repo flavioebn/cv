@@ -40,14 +40,22 @@ const getLayout = (diameter, gap, margin) => {
   return { cols, rows, centers };
 };
 
-// Desenha a imagem recortada no círculo. Usado no editor, na visualização e na exportação,
-// garantindo que todos fiquem idênticos.
-const drawImageInCircle = (ctx, img, cx, cy, diameterPx, transform) => {
-  const radius = diameterPx / 2;
-  ctx.save();
+// Monta o caminho da forma (círculo ou quadrado) centrada em (cx, cy)
+const tracePath = (ctx, shape, cx, cy, sizePx) => {
   ctx.beginPath();
-  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  if (shape === "square") {
+    ctx.rect(cx - sizePx / 2, cy - sizePx / 2, sizePx, sizePx);
+  } else {
+    ctx.arc(cx, cy, sizePx / 2, 0, Math.PI * 2);
+  }
   ctx.closePath();
+};
+
+// Desenha a imagem recortada na forma. Usado no editor, na visualização e na exportação,
+// garantindo que todos fiquem idênticos.
+const drawImageInShape = (ctx, img, shape, cx, cy, diameterPx, transform) => {
+  ctx.save();
+  tracePath(ctx, shape, cx, cy, diameterPx);
   ctx.fillStyle = "#ffffff";
   ctx.fill();
   if (img) {
@@ -72,7 +80,16 @@ const getImageRect = (img, cx, cy, diameterPx, { zoom, offsetX, offsetY }) => {
   };
 };
 
-const drawSheet = (ctx, pxPerMm, img, transform, layout, diameter, cutLine) => {
+const drawSheet = (
+  ctx,
+  pxPerMm,
+  img,
+  shape,
+  transform,
+  layout,
+  diameter,
+  cutLine
+) => {
   const width = A4_WIDTH_MM * pxPerMm;
   const height = A4_HEIGHT_MM * pxPerMm;
   ctx.fillStyle = "#ffffff";
@@ -80,11 +97,12 @@ const drawSheet = (ctx, pxPerMm, img, transform, layout, diameter, cutLine) => {
 
   const diameterPx = diameter * pxPerMm;
   layout.centers.forEach(({ x, y }) => {
-    drawImageInCircle(ctx, img, x * pxPerMm, y * pxPerMm, diameterPx, transform);
+    const cx = x * pxPerMm;
+    const cy = y * pxPerMm;
+    drawImageInShape(ctx, img, shape, cx, cy, diameterPx, transform);
     if (cutLine) {
       ctx.save();
-      ctx.beginPath();
-      ctx.arc(x * pxPerMm, y * pxPerMm, diameterPx / 2, 0, Math.PI * 2);
+      tracePath(ctx, shape, cx, cy, diameterPx);
       ctx.strokeStyle = "#bdbdbd";
       ctx.lineWidth = Math.max(1, 0.2 * pxPerMm);
       ctx.stroke();
@@ -114,6 +132,7 @@ const PapelArroz = () => {
   const [gap, setGap] = useState(5);
   const [margin, setMargin] = useState(5);
   const [cutLine, setCutLine] = useState(false);
+  const [shape, setShape] = useState("circle");
   const [transform, setTransform] = useState({
     zoom: 1,
     offsetX: 0,
@@ -129,6 +148,9 @@ const PapelArroz = () => {
   const gapNum = Math.max(0, Number(gap) || 0);
   const marginNum = Math.max(0, Number(margin) || 0);
   const layout = getLayout(diameterNum, gapNum, marginNum);
+  const isSquare = shape === "square";
+  const shapeName = isSquare ? "quadrado" : "círculo";
+  const shapeNamePlural = isSquare ? "quadrados" : "círculos";
 
   const handleFile = (e) => {
     const file = e.target.files?.[0];
@@ -161,7 +183,7 @@ const PapelArroz = () => {
     const c = EDITOR_SIZE / 2;
     ctx.clearRect(0, 0, EDITOR_SIZE, EDITOR_SIZE);
 
-    // Parte da imagem que fica fora do círculo (só de referência)
+    // Parte da imagem que fica fora da forma (só de referência)
     if (image) {
       const { w, h, x, y } = getImageRect(image, c, c, EDITOR_CIRCLE, transform);
       ctx.save();
@@ -170,7 +192,7 @@ const PapelArroz = () => {
       ctx.restore();
     }
 
-    drawImageInCircle(ctx, image, c, c, EDITOR_CIRCLE, transform);
+    drawImageInShape(ctx, image, shape, c, c, EDITOR_CIRCLE, transform);
 
     // Crosshair do centro (somente no editor)
     ctx.save();
@@ -193,7 +215,7 @@ const PapelArroz = () => {
     ctx.lineTo(c, c + 12);
     ctx.stroke();
     ctx.restore();
-  }, [image, transform]);
+  }, [image, shape, transform]);
 
   // Visualização da folha
   useEffect(() => {
@@ -205,8 +227,17 @@ const PapelArroz = () => {
       PREVIEW_WIDTH,
       A4_HEIGHT_MM * pxPerMm
     );
-    drawSheet(ctx, pxPerMm, image, transform, layout, diameterNum, cutLine);
-  }, [image, transform, diameterNum, gapNum, marginNum, cutLine]);
+    drawSheet(
+      ctx,
+      pxPerMm,
+      image,
+      shape,
+      transform,
+      layout,
+      diameterNum,
+      cutLine
+    );
+  }, [image, shape, transform, diameterNum, gapNum, marginNum, cutLine]);
 
   // Zoom com a roda do mouse (listener não passivo pra poder dar preventDefault)
   useEffect(() => {
@@ -262,7 +293,16 @@ const PapelArroz = () => {
     canvas.height = Math.round(A4_HEIGHT_MM * pxPerMm);
     const ctx = canvas.getContext("2d");
     ctx.imageSmoothingQuality = "high";
-    drawSheet(ctx, pxPerMm, image, transform, layout, diameterNum, cutLine);
+    drawSheet(
+      ctx,
+      pxPerMm,
+      image,
+      shape,
+      transform,
+      layout,
+      diameterNum,
+      cutLine
+    );
     canvas.toBlob((blob) => {
       setExporting(false);
       if (!blob) {
@@ -272,7 +312,7 @@ const PapelArroz = () => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `papel-arroz-${diameterNum}mm.png`;
+      a.download = `papel-arroz-${shapeName}-${diameterNum}mm.png`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -293,8 +333,25 @@ const PapelArroz = () => {
           {image ? "Trocar imagem" : "Escolher imagem"}
           <input type="file" accept="image/*" onChange={handleFile} />
         </label>
+        <div className="shape-toggle">
+          <label>Formato</label>
+          <div>
+            <button
+              className={isSquare ? "secondary" : ""}
+              onClick={() => setShape("circle")}
+            >
+              Círculo
+            </button>
+            <button
+              className={isSquare ? "" : "secondary"}
+              onClick={() => setShape("square")}
+            >
+              Quadrado
+            </button>
+          </div>
+        </div>
         <div>
-          <label>Diâmetro (mm)</label>
+          <label>{isSquare ? "Lado" : "Diâmetro"} (mm)</label>
           <input
             type="number"
             min="1"
@@ -304,7 +361,7 @@ const PapelArroz = () => {
           />
         </div>
         <div>
-          <label>Distância entre círculos (mm)</label>
+          <label>Distância entre {shapeNamePlural} (mm)</label>
           <input
             type="number"
             min="0"
@@ -385,8 +442,8 @@ const PapelArroz = () => {
           <canvas ref={previewRef} />
           <p className="hint">
             {layout.centers.length > 0
-              ? `${layout.centers.length} círculos por folha (${layout.cols} x ${layout.rows})`
-              : "Nenhum círculo cabe na folha com essas medidas"}
+              ? `${layout.centers.length} ${shapeNamePlural} por folha (${layout.cols} x ${layout.rows})`
+              : `Nenhum ${shapeName} cabe na folha com essas medidas`}
           </p>
           <button
             disabled={!image || layout.centers.length === 0 || exporting}
