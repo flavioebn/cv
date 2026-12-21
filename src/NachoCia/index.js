@@ -9,11 +9,13 @@ import {
   junina2026,
   krikki2026,
   hyram2026,
-  flavio2026
+  flavio2026,
+  mamadeirosCuri01
 } from "../assets/images/nachoecia";
 import ImageViewer from "../Home/imageViewer";
 
 const events = [
+  { name: "Mamadeiros em Curi", images: mamadeirosCuri01 },
   { name: "Flavioversário 2026", images: flavio2026 },
   { name: "Hyramversário 2026", images: hyram2026 },
   { name: "All K-Party 2026", images: krikki2026 },
@@ -56,8 +58,9 @@ const NachoCia = () => {
           </option>
         ))}
       </select>
+      <p className="quality-reminder">As fotos aqui podem ter o tamanho e qualidade reduzidos, pra ter a foto original favor contatar o fotógrafo do evento.</p>
       <div className="photos">
-        <ImageViewer img={{ images: images }} downloadable={true} />
+        <ImageViewer img={{ images: images }} downloadable={true} rotatable={true} />
       </div>
     </div>
   );

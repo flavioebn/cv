@@ -42,3 +42,7 @@ export const hyram2026 = importAll(
 export const flavio2026 = importAll(
   require.context("./flavio2026", false, /\.(jpe?g|png|gif|svg)$/i),
 );
+
+export const mamadeirosCuri01 = importAll(
+  require.context("./mamadeirosCuri01", false, /\.(jpe?g|png|gif|svg|webp)$/i),
+);

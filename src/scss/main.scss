@@ -519,7 +519,7 @@ h1 {
     }
   }
 
-  .download-button {
+  .action-button {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -553,6 +553,40 @@ h1 {
       transform: none !important;
       max-width: unset !important;
       max-height: unset !important;
+    }
+
+    // Botões de girar ficam à esquerda do download
+    &.rotate-right {
+      right: 130px !important;
+
+      img {
+        // O ícone é anti-horário, espelha pra virar horário
+        transform: scaleX(-1) !important;
+      }
+    }
+
+    &.rotate-left {
+      right: 220px !important;
+    }
+
+    @media (max-width: 800px) {
+      width: 56px !important;
+      height: 56px !important;
+      bottom: 24px !important;
+      right: 24px !important;
+
+      img {
+        width: 30px !important;
+        height: 30px !important;
+      }
+
+      &.rotate-right {
+        right: 96px !important;
+      }
+
+      &.rotate-left {
+        right: 168px !important;
+      }
     }
   }
 }
