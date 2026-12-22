@@ -87,7 +87,7 @@ function App() {
       <Route path="/wowcompare" element={<WowCompare />} />
       <Route path="/playground" element={<Playground />} />
       <Route path="/sentinels" element={<Sentinels />} />
-      <Route path="/papelarroz" element={<PapelArroz />} />
+      <Route path="/papelarroz" element={<Home />} />
       <Route path="/compress" element={<Compress />} />
     </Routes>
   );
