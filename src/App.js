@@ -40,6 +40,7 @@ import Playground from "./Playground";
 import Sentinels from "./Sentinels";
 import PapelArroz from "./PapelArroz";
 import Compress from "./Compress";
+import Mamadeiros from "./Mamadeiros";
 
 function App() {
   return (
@@ -87,8 +88,9 @@ function App() {
       <Route path="/wowcompare" element={<WowCompare />} />
       <Route path="/playground" element={<Playground />} />
       <Route path="/sentinels" element={<Sentinels />} />
-      <Route path="/papelarroz" element={<Home />} />
+      <Route path="/papelarroz" element={<PapelArroz />} />
       <Route path="/compress" element={<Compress />} />
+      <Route path="/mamadeiros" element={<Mamadeiros />} />
     </Routes>
   );
 }

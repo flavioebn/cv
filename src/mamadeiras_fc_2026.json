@@ -1,0 +1,313 @@
+{
+  "instituicao": "Mamadeiras FC",
+  "ano_letivo": 2026,
+  "ano_renovacao": 2027,
+  "escala_notas": {
+    "min": 0,
+    "max": 10
+  },
+  "criterios": [
+    "whatsapp",
+    "presencial",
+    "entrega"
+  ],
+  "alunos": [
+    {
+      "id": 1,
+      "nome": "Ruliana",
+      "foto": "ruli.jpg",
+      "notas": {
+        "whatsapp": 10,
+        "presencial": 9,
+        "entrega": 10
+      },
+      "media": 9.67,
+      "situacao": "Aprovada com excelência",
+      "parecer": "Primeira colocada; candidata a mamadora oficial da turma.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 2,
+      "nome": "Nicole",
+      "foto": "nicolleprado.jpg",
+      "notas": {
+        "whatsapp": 7,
+        "presencial": 10,
+        "entrega": 10
+      },
+      "media": 9,
+      "situacao": "Aprovada com excelência",
+      "parecer": "Quadro de honra, aguentou o baggio por 8 horas num carro, excelência presencial e de entrega.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 3,
+      "nome": "Isa",
+      "foto": "isapinheiro.jpg",
+      "notas": {
+        "whatsapp": 9,
+        "presencial": 8,
+        "entrega": 9
+      },
+      "media": 8.67,
+      "situacao": "Aprovada com excelência - representante de Bombinhas, a única maluca que paga 200 reais de uber pra ir no ice.",
+      "parecer": "Excelente desempenho; terceiro lugar.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 4,
+      "nome": "Júlia Adolfa",
+      "foto": "juliaadolfa.jpg",
+      "notas": {
+        "whatsapp": 10,
+        "presencial": 5,
+        "entrega": 7.5
+      },
+      "media": 7.5,
+      "situacao": "Aprovada",
+      "parecer": "Excelente no WhatsApp; precisa melhorar a frequência presencial.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 5,
+      "nome": "Hyram",
+      "foto": "hyram.jpg",
+      "notas": {
+        "whatsapp": 4,
+        "presencial": 9,
+        "entrega": 9
+      },
+      "media": 7.33,
+      "situacao": "Aprovado",
+      "parecer": "Baixa participação virtual, compensada pela presença e entrega, tem que aprender que falar 'fofoca?' significa que tem uma fofoca pra contar, e não procurando fofocas.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 6,
+      "nome": "Baggio",
+      "foto": "baggio.jpg",
+      "notas": {
+        "whatsapp": 6,
+        "presencial": 7,
+        "entrega": 8
+      },
+      "media": 7,
+      "situacao": "Aprovado",
+      "parecer": "vai tomar no cu baggio",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 7,
+      "nome": "Sorin",
+      "foto": "sorin.jpg",
+      "notas": {
+        "whatsapp": 6,
+        "presencial": 7,
+        "entrega": 7
+      },
+      "media": 6.67,
+      "situacao": "Aprovado",
+      "parecer": "Desempenho equilibrado; recomenda-se maior protagonismo.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 8,
+      "nome": "Júlia Teixeira",
+      "foto": "juliateixeira.jpg",
+      "notas": {
+        "whatsapp": 6,
+        "presencial": 3,
+        "entrega": 8.5
+      },
+      "media": 5.83,
+      "situacao": "Aprovada com ressalvas",
+      "parecer": "Equiparação de notas por vínculo conjugal com Pedro; realizam atividades juntos.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 9,
+      "nome": "Pedro Louças",
+      "foto": "pedroloucas.jpg",
+      "notas": {
+        "whatsapp": 6,
+        "presencial": 3,
+        "entrega": 8.5
+      },
+      "media": 5.83,
+      "situacao": "Aprovado com ressalvas",
+      "parecer": "Equiparação de notas por vínculo conjugal com Júlia Teixeira; realizam atividades juntos.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 10,
+      "nome": "Dan",
+      "foto": "dan.jpg",
+      "notas": {
+        "whatsapp": 2,
+        "presencial": 5,
+        "entrega": 9
+      },
+      "media": 5.33,
+      "situacao": "Aprovado com ressalvas",
+      "parecer": "Sua rua inspirou o nome Mamadeiras e ele promoveu o aniversário do Menacho, evento precursor do coletivo. Recebe avaliação especial de entrega pelo legado histórico.",
+      "mencao_honrosa": "Mérito histórico"
+    },
+    {
+      "id": 11,
+      "nome": "Lucas Filetti",
+      "foto": "lucasfiletti.jpg",
+      "notas": {
+        "whatsapp": 2,
+        "presencial": 5,
+        "entrega": 7
+      },
+      "media": 4.67,
+      "situacao": "Aprovado por decisão do conselho",
+      "parecer": "Passa neste momento, mas precisa melhorar em 2027.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 12,
+      "nome": "Lucas Prado",
+      "foto": "lucasprado.jpg",
+      "notas": {
+        "whatsapp": null,
+        "presencial": null,
+        "entrega": null
+      },
+      "media": null,
+      "situacao": "Recém-matriculado",
+      "parecer": "Sem tempo suficiente para avaliação. Saiu do role pra buscar um tênis pra nicolle continuar no rolê, o concelho reconhe e parabeniza.",
+      "mencao_honrosa": "Serviços prestados à comunidade"
+    },
+    {
+      "id": 13,
+      "nome": "Leo",
+      "foto": "leo.jpg",
+      "notas": {
+        "whatsapp": null,
+        "presencial": null,
+        "entrega": null
+      },
+      "media": null,
+      "situacao": "Recém-matriculado",
+      "parecer": "Entrou junto com Lucas, irmão da Nicole. Sem menção honrosa; recomenda-se maior participação e iniciativa em 2027.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 14,
+      "nome": "Isa Michels",
+      "foto": "isamichels.jpg",
+      "notas": {
+        "whatsapp": null,
+        "presencial": null,
+        "entrega": null
+      },
+      "media": null,
+      "situacao": "Em análise",
+      "parecer": "Adicionada recentemente, não participa das interações no grupo, apareceu em poucos rolês, mas tem boas vibes.",
+      "mencao_honrosa": null,
+      "avaliacao_qualitativa": {
+        "whatsapp": "Insuficiente",
+        "presencial": "Baixa frequência",
+        "entrega": "Positiva"
+      }
+    },
+    {
+      "id": 15,
+      "nome": "Helena",
+      "foto": "",
+      "notas": {
+        "whatsapp": 0,
+        "presencial": 0,
+        "entrega": 0
+      },
+      "media": 0,
+      "situacao": "Reprovada e eliminada",
+      "parecer": "Não foi a nenhum rolê e não conversa no grupo. Matrícula não renovada.",
+      "mencao_honrosa": null
+    },
+    {
+      "id": 16,
+      "nome": "Júlio",
+      "foto": "",
+      "notas": {
+        "whatsapp": 0,
+        "presencial": 0,
+        "entrega": 0
+      },
+      "media": 0,
+      "situacao": "Reprovado e eliminado",
+      "parecer": "Sem participação nas disciplinas. Matrícula não renovada.",
+      "mencao_honrosa": null
+    }
+  ],
+  "classificacao": [
+    {
+      "nome": "Ruliana",
+      "media": 9.67
+    },
+    {
+      "nome": "Nicole",
+      "media": 9
+    },
+    {
+      "nome": "Isa",
+      "media": 8.67
+    },
+    {
+      "nome": "Júlia Adolfa",
+      "media": 7.5
+    },
+    {
+      "nome": "Hyram",
+      "media": 7.33
+    },
+    {
+      "nome": "Baggio",
+      "media": 7
+    },
+    {
+      "nome": "Sorim",
+      "media": 6.67
+    },
+    {
+      "nome": "Júlia Teixeira",
+      "media": 5.83
+    },
+    {
+      "nome": "Pedro",
+      "media": 5.83
+    },
+    {
+      "nome": "Dan",
+      "media": 5.33
+    },
+    {
+      "nome": "Lucas Villela",
+      "media": 4.67
+    },
+    {
+      "nome": "Helena",
+      "media": 0
+    },
+    {
+      "nome": "Júlio",
+      "media": 0
+    }
+  ],
+  "balanco": {
+    "total": 16,
+    "aprovados": 11,
+    "recem_matriculados": 2,
+    "em_analise": 1,
+    "eliminados": 2,
+    "mencoes_honrosas": 2
+  },
+  "observacoes": [
+    "Média aritmética simples das três notas, arredondada a duas casas decimais.",
+    "Não foi definida média de corte; situações seguem o boletim final, incluindo aprovações presumidas e ressalvas.",
+    "Nome Exames mantido conforme transcrição.",
+    "Notas nulas indicam ausência de avaliação numérica, não nota zero."
+  ]
+}
