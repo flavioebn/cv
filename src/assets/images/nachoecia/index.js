@@ -46,3 +46,7 @@ export const flavio2026 = importAll(
 export const mamadeirosCuri01 = importAll(
   require.context("./mamadeirosCuri01", false, /\.(jpe?g|png|gif|svg|webp)$/i),
 );
+
+export const mamacontro2026 = importAll(
+  require.context("./mamadeirosCuri01", false, /\.(jpe?g|png|gif|svg|webp)$/i),
+);

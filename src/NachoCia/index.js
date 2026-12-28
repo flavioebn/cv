@@ -10,11 +10,13 @@ import {
   krikki2026,
   hyram2026,
   flavio2026,
-  mamadeirosCuri01
+  mamadeirosCuri01,
+  mamacontro2026
 } from "../assets/images/nachoecia";
 import ImageViewer from "../Home/imageViewer";
 
 const events = [
+  { name: "Mamacontro 2026", images: mamacontro2026 },
   { name: "Mamadeiros em Curi", images: mamadeirosCuri01 },
   { name: "Flavioversário 2026", images: flavio2026 },
   { name: "Hyramversário 2026", images: hyram2026 },
