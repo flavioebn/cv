@@ -50,3 +50,7 @@ export const mamadeirosCuri01 = importAll(
 export const mamacontro2026 = importAll(
   require.context("./mamacontro2026", false, /\.(jpe?g|png|gif|svg|webp)$/i),
 );
+
+export const icerramento2026 = importAll(
+  require.context("./icerramento2026", false, /\.(jpe?g|png|gif|svg|webp)$/i),
+);
