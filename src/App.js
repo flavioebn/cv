@@ -41,6 +41,7 @@ import Sentinels from "./Sentinels";
 import PapelArroz from "./PapelArroz";
 import Compress from "./Compress";
 import Mamadeiros from "./Mamadeiros";
+import QrRedirect from "./QrRedirect";
 
 function App() {
   return (
@@ -91,6 +92,7 @@ function App() {
       <Route path="/papelarroz" element={<PapelArroz />} />
       <Route path="/compress" element={<Compress />} />
       <Route path="/mamadeiros" element={<Mamadeiros />} />
+      <Route path="/qr-redirect" element={<QrRedirect />} />
     </Routes>
   );
 }

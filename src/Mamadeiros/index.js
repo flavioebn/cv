@@ -189,12 +189,6 @@ export default function Mamadeiros() {
           />
         ))}
       </div>
-
-      <ul className="observacoes">
-        {boletim.observacoes.map((o) => (
-          <li key={o}>{o}</li>
-        ))}
-      </ul>
     </div>
   );
 }
