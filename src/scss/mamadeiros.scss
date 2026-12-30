@@ -1,0 +1,252 @@
+.mamadeiros {
+  $otimo: #4ade80;
+  $bom: #60a5fa;
+  $regular: #fbbf24;
+  $ruim: #f87171;
+  $neutro: #9ca3af;
+
+  padding: 0px 48px 48px;
+  max-width: 1200px;
+  margin: auto;
+
+  @media (max-width: 800px) {
+    padding: 0px 16px 32px;
+  }
+
+  header {
+    text-align: center;
+    padding-top: 24px;
+
+    .ano {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 13px;
+      color: $base-purple;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-size: 40px;
+    }
+
+    .disclaimer {
+      font-size: 14px;
+      color: #818181;
+      font-style: italic;
+      margin: 4px 0 16px;
+    }
+
+    .balanco {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+
+      span {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 13px;
+        color: #c4c4c4;
+      }
+
+      strong {
+        color: white;
+      }
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+
+    @media (max-width: 800px) {
+      width: 80%;
+      margin: auto;
+    }
+  }
+
+  @each $tom, $cor in (otimo: $otimo, bom: $bom, regular: $regular, ruim: $ruim, neutro: $neutro) {
+    .tom-#{$tom} {
+      --tom: #{$cor};
+    }
+  }
+
+  .card {
+    perspective: 1000px;
+    height: 340px;
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible .face {
+      box-shadow: 0 0 0 2px var(--tom);
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+      transform-style: preserve-3d;
+    }
+
+    &.aberto .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 4px solid var(--tom);
+      padding: 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    &:hover .face {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nome {
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .frente {
+      justify-content: center;
+      gap: 6px;
+
+      .posicao {
+        position: absolute;
+        top: 12px;
+        left: 16px;
+        font-weight: bold;
+        font-size: 18px;
+        color: var(--tom);
+      }
+
+      .foto {
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid var(--tom);
+        background: rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+        flex-shrink: 0;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        span {
+          font-size: 32px;
+          font-weight: bold;
+          color: #c4c4c4;
+        }
+      }
+
+      .media {
+        font-size: 36px;
+        font-weight: bold;
+        color: var(--tom);
+        line-height: 1;
+      }
+
+      .situacao {
+        font-size: 13px;
+        color: #c4c4c4;
+        text-align: center;
+      }
+
+      .mencao {
+        font-size: 12px;
+        color: $regular;
+        text-align: center;
+      }
+    }
+
+    .verso {
+      transform: rotateY(180deg);
+      gap: 12px;
+
+      .notas {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nota-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        margin-bottom: 4px;
+
+        strong {
+          color: white;
+        }
+      }
+
+      .barra {
+        height: 8px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+
+      .preenchimento {
+        height: 100%;
+        background: var(--tom);
+        border-radius: 4px;
+      }
+
+      .media-verso {
+        font-size: 14px;
+        color: #c4c4c4;
+
+        strong {
+          color: var(--tom);
+          font-size: 18px;
+          margin-left: 4px;
+        }
+      }
+
+      .parecer {
+        font-size: 13px;
+        color: #c4c4c4;
+        text-align: center;
+        margin: 0;
+        overflow-y: auto;
+      }
+    }
+  }
+
+  .observacoes {
+    margin-top: 40px;
+    font-size: 12px;
+    color: #818181;
+    padding-left: 16px;
+
+    li {
+      margin-bottom: 4px;
+    }
+  }
+}
